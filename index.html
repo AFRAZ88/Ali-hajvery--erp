@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ali Hajvery ERP">
+    <title>Ali Hajvery Garments - Official ERP</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --brand-blue: #1d4ed8;
+            --accent-gold: #f59e0b;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --success: #15803d;
+            --danger: #b91c1c;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); }
+
+        /* LOGIN SCREEN */
+        #login-screen {
+            position: fixed; inset: 0; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px;
+        }
+        .login-card {
+            background: white; padding: 30px 25px; border-radius: 14px; width: 100%; max-width: 380px;
+            text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+            border-top: 5px solid var(--accent-gold);
+        }
+        .login-logo {
+            background: var(--primary); color: var(--accent-gold); width: 60px; height: 60px;
+            border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: 900; margin-bottom: 15px;
+        }
+        .login-card h2 { margin: 0 0 5px; color: var(--primary); font-size: 20px; border: none; justify-content: center; }
+        .login-card p { margin: 0 0 20px; color: #64748b; font-size: 13px; }
+        .login-card input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; text-align: center; }
+        .login-card button { width: 100%; padding: 12px; background: var(--brand-blue); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
+
+        /* MAIN APP */
+        header { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); 
+            color: white; padding: 16px 20px; display: flex; justify-content: space-between; 
+            align-items: center; border-bottom: 4px solid var(--accent-gold); flex-wrap: wrap; gap: 10px;
+        }
+        .brand-box { display: flex; align-items: center; gap: 12px; }
+        .brand-logo { 
+            background: var(--accent-gold); color: #0f172a; width: 42px; height: 42px; 
+            border-radius: 8px; display: flex; align-items: center; justify-content: center; 
+            font-weight: 900; font-size: 18px;
+        }
+        .brand-title h1 { margin: 0; font-size: 19px; text-transform: uppercase; font-weight: 800; }
+        .brand-title span { font-size: 11px; color: #cbd5e1; letter-spacing: 0.8px; text-transform: uppercase; }
+        .header-actions { display: flex; gap: 8px; }
+        
+        .nav-tabs { display: flex; background: #1e293b; padding: 0 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .nav-tabs button { 
+            background: none; border: none; color: #94a3b8; padding: 14px 16px; cursor: pointer; 
+            font-size: 13.5px; font-weight: 600; border-bottom: 3px solid transparent; white-space: nowrap;
+        }
+        .nav-tabs button.active { color: var(--accent-gold); border-bottom: 3px solid var(--accent-gold); background: rgba(255,255,255,0.05); }
+
+        .container { max-width: 1200px; margin: 18px auto; padding: 0 12px; }
+        .section { display: none; }
+        .section.active { display: block; }
+        
+        .card { background: var(--card); padding: 18px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 18px; border: 1px solid var(--border); }
+        h2 { margin-top: 0; font-size: 16px; color: var(--primary); border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; }
+        .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+        .form-group { display: flex; flex-direction: column; }
+        label { font-size: 11px; font-weight: 700; margin-bottom: 5px; color: #334155; text-transform: uppercase; }
+        input, select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; background: #f8fafc; }
+        
+        button.btn { background: var(--brand-blue); color: white; border: none; padding: 11px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; margin-top: 14px; }
+        button.btn-success { background: var(--success); margin-top: 0; padding: 8px 12px; font-size: 12.5px; }
+        button.btn-logout { background: var(--danger); margin-top: 0; padding: 8px 12px; font-size: 12.5px; }
+        button.btn-edit { background: #d97706; padding: 5px 9px; font-size: 12px; margin: 0 4px 0 0; }
+        button.btn-danger { background: var(--danger); padding: 5px 9px; font-size: 12px; margin: 0; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+        th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+        th { background: #0f172a; color: white; font-size: 11px; text-transform: uppercase; }
+        tr:nth-child(even) { background: #f8fafc; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .stat-box { background: white; padding: 14px; border-radius: 10px; border-left: 5px solid var(--brand-blue); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .stat-box.gold { border-left-color: var(--accent-gold); }
+        .stat-box.green { border-left-color: var(--success); }
+        .stat-box.red { border-left-color: var(--danger); }
+        .stat-box h3 { margin: 0; font-size: 11px; color: #64748b; text-transform: uppercase; }
+        .stat-box p { margin: 6px 0 0; font-size: 18px; font-weight: 800; color: var(--primary); }
+        
+        .badge { padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #fee2e2; color: #991b1b; }
+        .badge.good { background: #dcfce7; color: #166534; }
+    </style>
+</head>
+<body>
+
+<div id="login-screen">
+    <div class="login-card">
+        <div class="login-logo">AHG</div>
+        <h2>ALI HAJVERY GARMENTS</h2>
+        <p>Authorized Factory ERP Access</p>
+        <input type="password" id="pass-input" placeholder="Enter Factory Password">
+        <button onclick="checkLogin()">🔓 Unlock System</button>
+    </div>
+</div>
+
+<header>
+    <div class="brand-box">
+        <div class="brand-logo">AHG</div>
+        <div class="brand-title">
+            <h1>Ali Hajvery Garments</h1>
+            <span>Hosiery & Garments Manufacturing ERP</span>
+        </div>
+    </div>
+    <div class="header-actions">
+        <button class="btn btn-success" onclick="exportToCSV()">📥 Backup</button>
+        <button class="btn btn-logout" onclick="logout()">🔒 Lock</button>
+    </div>
+</header>
+
+<div class="nav-tabs">
+    <button class="active" onclick="switchTab('dashboard', this)">📊 Dashboard</button>
+    <button onclick="switchTab('production', this)">🧵 Production</button>
+    <button onclick="switchTab('accessories', this)">📦 Store</button>
+    <button onclick="switchTab('labour', this)">👷 Thaka & Salary</button>
+    <button onclick="switchTab('expenses', this)">💸 Expenses</button>
+</div>
+
+<div class="container">
+    <!-- 1. DASHBOARD -->
+    <div id="dashboard" class="section active">
+        <div class="stats-grid">
+            <div class="stat-box"><h3>Yarn Issued</h3><p id="stat-yarn">0 Kg</p></div>
+            <div class="stat-box gold"><h3>Dyed Fabric</h3><p id="stat-dyed">0 Kg</p></div>
+            <div class="stat-box green"><h3>Packed Stock</h3><p id="stat-packed">0 Pcs</p></div>
+            <div class="stat-box red"><h3>Thaka & Salary</h3><p id="stat-labour">Rs. 0</p></div>
+            <div class="stat-box red"><h3>Factory Kharcha</h3><p id="stat-exp">Rs. 0</p></div>
+        </div>
+        <div class="card">
+            <h2>Production Pipeline (Yarn ➔ Packing)</h2>
+            <div style="overflow-x:auto;">
+                <table id="dashboard-table">
+                    <thead><tr><th>Date</th><th>Lot #</th><th>Yarn</th><th>Knit</th><th>Dyed</th><th>Loss</th><th>Cut</th><th>Stitch</th><th>Thread</th><th>Packed</th><th>Action</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. PRODUCTION -->
+    <div id="production" class="section">
+        <div class="card">
+            <h2 id="form-title">New Production Lot</h2>
+            <form id="prod-form" onsubmit="saveProduction(event)">
+                <input type="hidden" id="edit-id" value="">
+                <div class="grid-form">
+                    <div class="form-group"><label>Date</label><input type="date" id="p-date" required></div>
+                    <div class="form-group"><label>Lot / Article #</label><input type="text" id="p-lot" placeholder="e.g. AHG-101" required></div>
+                    <div class="form-group"><label>1. Yarn (Kg)</label><input type="number" step="0.01" id="p-yarn" value="0" required></div>
+                    <div class="form-group"><label>2. Knitting (Kg)</label><input type="number" step="0.01" id="p-knit" value="0"></div>
+                    <div class="form-group"><label>3. Dyeing (Kg)</label><input type="number" step="0.01" id="p-dye" value="0"></div>
+                    <div class="form-group"><label>4. Cutting (Pcs)</label><input type="number" id="p-cut" value="0"></div>
